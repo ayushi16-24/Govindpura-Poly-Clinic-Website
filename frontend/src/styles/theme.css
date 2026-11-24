@@ -195,11 +195,60 @@ a.contact-info-val:hover {
 .top-location-inner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.top-location-left {
+  display: flex;
+  align-items: center;
   gap: 0.45rem;
 }
 .top-location-inner svg {
   color: #38bdf8;
   flex: none;
+}
+.top-emergency-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(220, 38, 38, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fee2e2;
+  padding: 0.2rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.top-emergency-phone {
+  color: #ffffff !important;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.top-emergency-phone:hover {
+  color: #fca5a5 !important;
+}
+.emergency-live-dot {
+  width: 7px;
+  height: 7px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  animation: emergencyPulse 1.8s infinite;
+}
+@keyframes emergencyPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
 }
 
 /* ---------- Navbar ---------- */
@@ -1240,4 +1289,293 @@ html { scroll-padding-top: 84px; }
 @keyframes lightboxScaleUp {
   from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- 24/7 Emergency Services Showcase ---------- */
+.emergency-feature-card {
+  margin-top: 3.5rem;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #fecaca;
+  box-shadow: 0 16px 40px rgba(220, 38, 38, 0.08), 0 4px 16px rgba(11, 42, 60, 0.04);
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.emergency-feature-card:hover {
+  box-shadow: 0 22px 50px rgba(220, 38, 38, 0.12), 0 8px 24px rgba(11, 42, 60, 0.06);
+}
+
+.emergency-img-col {
+  position: relative;
+  min-height: 380px;
+  background: #0f172a;
+}
+
+.emergency-img-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.emergency-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.emergency-img-box:hover .emergency-banner-img {
+  transform: scale(1.04);
+}
+
+.emergency-img-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.05) 50%, rgba(15, 23, 42, 0.6) 100%);
+  pointer-events: none;
+}
+
+.emergency-pulse-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.45);
+}
+
+.emergency-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: emergencyPulseDot 1.4s infinite;
+}
+
+@keyframes emergencyPulseDot {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+.emergency-zoom-pill {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background 0.2s;
+}
+
+.emergency-img-box:hover .emergency-zoom-pill {
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.emergency-info-col {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #ffffff 0%, #fffbfb 100%);
+}
+
+.emergency-info-inner {
+  padding: 2.5rem 2.8rem;
+  width: 100%;
+}
+
+.emergency-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.emergency-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.emergency-status-tag {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.emergency-heading {
+  font-size: 1.7rem;
+  line-height: 1.25;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 1rem;
+}
+
+.emergency-lead-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.85rem;
+}
+
+.emergency-body-text {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #475569;
+  margin-bottom: 1.5rem;
+}
+
+.emergency-features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  margin-bottom: 1.8rem;
+  padding: 1.1rem 1.3rem;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #fee2e2;
+}
+
+.emergency-feat-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.feat-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: #fee2e2;
+  color: #dc2626;
+  font-weight: 800;
+  font-size: 0.75rem;
+  border-radius: 50%;
+  flex: none;
+  margin-top: 2px;
+}
+
+.emergency-feat-item strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #0f172a;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.emergency-feat-item span {
+  display: block;
+  font-size: 0.84rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.emergency-buttons-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.btn-emergency-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #dc2626;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.32);
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-emergency-main:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.42);
+}
+
+.btn-emergency-sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  color: #0f172a !important;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-emergency-sec:hover {
+  border-color: #0f172a;
+  background: #f8fafc;
+}
+
+@media (max-width: 991px) {
+  .emergency-feature-card {
+    margin-top: 2.5rem;
+  }
+  .emergency-img-col {
+    min-height: 260px;
+  }
+  .emergency-img-box {
+    min-height: 260px;
+  }
+  .emergency-info-inner {
+    padding: 1.8rem 1.4rem;
+  }
+  .emergency-heading {
+    font-size: 1.35rem;
+  }
+  .top-location-inner {
+    justify-content: center;
+  }
 }

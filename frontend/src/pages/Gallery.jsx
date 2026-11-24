@@ -6,6 +6,12 @@ import ImageLightbox from "../components/ImageLightbox.jsx";
 
 const DEFAULT_CLINIC_PHOTOS = [
   {
+    _id: "fac-emergency",
+    imageUrl: "/images/emergency-services.jpg",
+    caption: "24/7 Emergency Medical Services & Immediate Patient Care",
+    tag: "24/7 Emergency",
+  },
+  {
     _id: "fac-1",
     imageUrl: "/images/facility-lab.jpg",
     caption: "Life Care Diagnostic Lab - In-house Pathology & Sample Collection",

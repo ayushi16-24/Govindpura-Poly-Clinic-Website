@@ -24,8 +24,19 @@ export default function Navbar() {
       <div className="top-location-bar">
         <div className="container">
           <div className="top-location-inner">
-            <PinIcon width={14} height={14} />
-            <span>{content.address || "Jhotwara, Jaipur"}</span>
+            <div className="top-location-left">
+              <PinIcon width={14} height={14} />
+              <span>{content.address || "Jhotwara, Jaipur"}</span>
+            </div>
+            <div className="top-emergency-pill">
+              <span className="emergency-live-dot" aria-hidden="true" />
+              <span>24/7 Emergency Care Available</span>
+              {content.phone && (
+                <a href={`tel:${content.phone}`} className="top-emergency-phone">
+                  • Helpline: {content.phone}
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>
