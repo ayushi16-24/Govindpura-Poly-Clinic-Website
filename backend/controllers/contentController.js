@@ -10,10 +10,10 @@ const FIELDS = [
 const DEFAULT_CONTENT = {
   key: "main",
   clinicName: "Govindpura Poly Clinic",
-  tagline: "Your Health, Our Priority",
+  tagline: "Modern Allopathic Healthcare & Diagnostic Services",
   heroTitle: "Govindpura Poly Clinic",
-  heroSubtitle: "Your Health, Our Priority",
-  aboutText: "Welcome to our clinic in Jhotwara, Jaipur. Our team is here to help you and your family with everyday healthcare, planned visits and follow-up care, in a warm and respectful environment.",
+  heroSubtitle: "Comprehensive Allopathic Care & Diagnostics in Jhotwara, Jaipur",
+  aboutText: "Welcome to Govindpura Poly Clinic in Jhotwara, Jaipur. We provide trusted allopathic healthcare, outpatient medical consultations, pathology and diagnostic laboratory services, and dedicated family medical care in a clean, modern, and compassionate environment.",
   address: "Jhotwara, Jaipur",
   phone: "+91 98765 43210",
   email: "info@govindpuraclinic.com",

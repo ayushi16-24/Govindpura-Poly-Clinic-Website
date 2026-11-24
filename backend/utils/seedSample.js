@@ -24,13 +24,13 @@ const run = async () => {
     console.log(`Removed: ${d.deletedCount} doctors, ${s.deletedCount} services, ${r.deletedCount} reviews`);
   } else {
     await Doctor.create([
-      { name: `${TAG} Doctor Name 1`, specialization: "Specialization yahan likhein", qualification: "Qualification yahan likhein", experience: 0, availability: "Timing yahan likhein" },
-      { name: `${TAG} Doctor Name 2`, specialization: "Specialization yahan likhein", qualification: "Qualification yahan likhein", experience: 0, availability: "Timing yahan likhein" },
+      { name: `${TAG} Dr. R. K. Sharma`, specialization: "General Physician (Allopathy)", qualification: "MBBS, MD (General Medicine)", experience: 12, availability: "Mon - Sat: 10:00 AM - 2:00 PM, 5:00 PM - 8:00 PM" },
+      { name: `${TAG} Dr. Sunita Verma`, specialization: "Consultant Physician", qualification: "MBBS", experience: 8, availability: "Mon - Sat: 4:00 PM - 8:00 PM" },
     ]);
     await Service.create([
-      { title: `${TAG} Service 1`, description: "Ye sirf design preview ke liye sample text hai. Asli service admin dashboard se add karein.", icon: "+" },
-      { title: `${TAG} Service 2`, description: "Ye sirf design preview ke liye sample text hai. Asli service admin dashboard se add karein.", icon: "+" },
-      { title: `${TAG} Service 3`, description: "Ye sirf design preview ke liye sample text hai. Asli service admin dashboard se add karein.", icon: "+" },
+      { title: `${TAG} General Medicine (OPD)`, description: "Modern allopathic treatment for viral fevers, infections, hypertension, diabetes, and acute illnesses.", icon: "+" },
+      { title: `${TAG} Life Care Diagnostic Lab`, description: "Routine and specialized blood tests, pathology screening, lipid profile, and blood sugar tests.", icon: "+" },
+      { title: `${TAG} Preventive Healthcare & Checkups`, description: "Routine physical examinations, blood pressure monitoring, and personalized wellness counseling.", icon: "+" },
     ]);
     await Review.create([
       { patientName: `${TAG} Patient`, rating: 5, comment: "Ye sirf design preview ke liye sample review hai.", isApproved: true },

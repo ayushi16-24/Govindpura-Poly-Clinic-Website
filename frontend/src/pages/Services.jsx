@@ -7,27 +7,30 @@ import EmptyState from "../components/EmptyState.jsx";
 
 const fallbackServices = [
   {
-    title: "Primary Care",
+    title: "General Allopathic Medicine & OPD",
     points: [
-      "General check-ups",
-      "Routine health evaluations",
-      "Treatment for minor or common illnesses."
+      "Consultations for acute fevers, viral infections, cough & respiratory issues",
+      "Management of chronic conditions: Hypertension, Diabetes, Thyroid",
+      "Gastrointestinal disorders, joint pains, and seasonal illnesses",
+      "Evidence-based clinical diagnosis and prescription therapy"
     ]
   },
   {
-    title: "Specialized Treatments",
+    title: "Diagnostic & Laboratory Testing",
     points: [
-      "Management for joint pain",
-      "General medical consultations",
-      "Family health services."
+      "Life Care Laboratory tie-up for certified pathology tests",
+      "Complete Blood Count (CBC), Blood Sugar & HbA1c screening",
+      "Lipid profile, liver & kidney function tests (LFT / KFT)",
+      "Urine examination, infection tests, and annual wellness profiles"
     ]
   },
   {
-    title: "Preventative Care",
+    title: "Preventive & Family Healthcare",
     points: [
-      "Health screenings",
-      "Patient counseling",
-      "Advisory care."
+      "Routine vitals check-up, ECG, and blood pressure monitoring",
+      "Nebulization, wound dressing, first aid, and basic clinical procedures",
+      "Preventive health check-ups and medical counseling for all age groups",
+      "Follow-up reviews and long-term medication management"
     ]
   }
 ];

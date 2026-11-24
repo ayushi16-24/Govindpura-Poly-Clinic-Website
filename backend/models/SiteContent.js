@@ -5,11 +5,11 @@ const siteContentSchema = new mongoose.Schema(
   {
     key: { type: String, default: "main", unique: true },
     clinicName: { type: String, default: "Govindpura Poly Clinic", trim: true },
-    tagline: { type: String, default: "Your Health, Our Priority", trim: true },
+    tagline: { type: String, default: "Modern Allopathic Healthcare & Diagnostic Services", trim: true },
     heroTitle: { type: String, default: "Govindpura Poly Clinic", trim: true },
     heroSubtitle: {
       type: String,
-      default: "Your Health, Our Priority",
+      default: "Comprehensive Allopathic Care & Diagnostics in Jhotwara, Jaipur",
       trim: true,
     },
     aboutText: { type: String, default: "", trim: true },

@@ -1023,3 +1023,221 @@ html { scroll-padding-top: 84px; }
     height: 320px;
   }
 }
+
+/* ============================================================
+   Facility Cards with Real Clinic Photos & Lightbox
+   ============================================================ */
+.facility-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.facility-card.has-image {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.facility-card.has-image .facility-card-body {
+  padding: 1.35rem 1.4rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.facility-card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: var(--mist);
+  cursor: pointer;
+}
+
+.facility-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.facility-card-img.beds-img {
+  object-position: center 54%;
+}
+
+.facility-card-img.lab-img {
+  object-position: center 45%;
+}
+
+.facility-card-img.waiting-img {
+  object-position: center 50%;
+}
+
+.facility-card:hover .facility-card-img {
+  transform: scale(1.05);
+}
+
+.facility-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(11, 42, 60, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.facility-view-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--navy);
+  border: none;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(11, 42, 60, 0.15);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.facility-card-img-wrap:hover .facility-view-btn {
+  background: #ffffff;
+  transform: scale(1.05);
+}
+
+/* Lightbox Modal */
+.facility-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 42, 60, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: lightboxFadeIn 0.25s ease-out;
+}
+
+.facility-lightbox-content {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 860px;
+  width: 100%;
+  max-height: 92vh;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  animation: lightboxScaleUp 0.25s ease-out;
+}
+
+.facility-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(11, 42, 60, 0.75);
+  color: #ffffff;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.facility-lightbox-close:hover {
+  background: var(--navy);
+  transform: scale(1.08);
+}
+
+.facility-lightbox-img-wrap {
+  width: 100%;
+  background: #0b1c28;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 64vh;
+  overflow: hidden;
+}
+
+.facility-lightbox-img {
+  max-width: 100%;
+  max-height: 64vh;
+  object-fit: contain;
+  display: block;
+}
+
+.facility-lightbox-info {
+  padding: 1.25rem 1.6rem;
+  background: #ffffff;
+}
+
+.facility-lightbox-info h4 {
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.facility-lightbox-info p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* Gallery page item card */
+.gallery-item-card {
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.gallery-item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(11, 42, 60, 0.12);
+}
+
+.gallery-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-item-card:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-img-wrap img {
+  transition: transform 0.35s ease;
+}
+
+@keyframes lightboxFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lightboxScaleUp {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}

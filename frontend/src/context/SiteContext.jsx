@@ -16,7 +16,11 @@ export function SiteProvider({ children }) {
   }, []);
 
   // API na chale tab bhi basic fallback dikhe
-  const safe = content || { clinicName: "Govindpura Poly Clinic", address: "Jhotwara, Jaipur" };
+  const safe = content || {
+    clinicName: "Govindpura Poly Clinic",
+    tagline: "Modern Allopathic Healthcare & Diagnostic Services",
+    address: "Jhotwara, Jaipur",
+  };
   return <SiteContext.Provider value={{ content: safe, loaded, setContent }}>{children}</SiteContext.Provider>;
 }
 

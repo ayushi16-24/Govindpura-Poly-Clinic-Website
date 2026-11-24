@@ -13,40 +13,73 @@ export const whyChooseUs = [
 ];
 
 export const approachPoints = [
-  { icon: "heart", title: "Care that puts you first", text: "Treatment decisions are made together with you, keeping your comfort and wishes in mind." },
-  { icon: "stethoscope", title: "Careful, personal assessment", text: "Each patient gets a thorough conversation before any plan is suggested." },
-  { icon: "chat", title: "Transparent conversations", text: "We share what we know, what we are unsure of, and what the options are." },
-  { icon: "target", title: "Treatment that fits your life", text: "Plans are practical and explained step by step, so they are easy to follow at home." },
-  { icon: "calendar", title: "Follow-up that matters", text: "We encourage check-ins and reviews so progress is tracked, not forgotten." },
-  { icon: "shield", title: "Clean, safe surroundings", text: "We aim to keep the clinic clean and organised, with sensible infection-prevention practices." },
+  { icon: "heart", title: "Evidence-based allopathic care", text: "Treatments follow proven clinical protocols and modern medical guidelines tailored to your health." },
+  { icon: "stethoscope", title: "Careful, personal assessment", text: "Each patient receives a comprehensive physical evaluation and detailed discussion before prescribing treatment." },
+  { icon: "chat", title: "Transparent conversations", text: "We explain your diagnosis, prescription dosages, and recovery steps in simple words." },
+  { icon: "target", title: "Effective medical management", text: "Practical and reliable treatment plans designed for fast recovery and long-term wellness." },
+  { icon: "calendar", title: "Follow-up that matters", text: "We review your test reports, symptom progress, and medicine response so nothing is overlooked." },
+  { icon: "shield", title: "Clean, hygienic clinic", text: "Sanitized clinical spaces, safe clinical practices, and high standards of hygiene." },
 ];
 
 export const commitments = [
-  "Respect, privacy and dignity in every interaction.",
-  "Clear information before any treatment decision is made.",
+  "Evidence-based allopathic medical consultations and ethical care.",
+  "Clear explanations of diagnoses, laboratory tests, and prescriptions.",
   "Prompt and courteous replies to appointment requests and enquiries.",
-  "Continuous improvement, guided by honest patient feedback.",
+  "Continuous dedication to patient safety, health, and comfort.",
 ];
 
 export const mission =
-  "To provide compassionate, accessible and dependable healthcare to the families of Jhotwara and the surrounding community.";
+  "To provide dependable, accessible, and evidence-based allopathic healthcare and diagnostic services to the families of Jhotwara and surrounding Jaipur communities.";
 export const vision =
-  "To be a trusted neighbourhood clinic where every patient feels heard, informed and cared for.";
+  "To be a trusted neighbourhood polyclinic recognized for clinical excellence in general medicine, accurate diagnostics, and compassionate patient care.";
 
 export const facilities = [
-  { icon: "building", title: "Consultation rooms", text: "Private, comfortable rooms for one-to-one consultations." },
-  { icon: "calendar", title: "Appointment desk", text: "A friendly front desk to help with bookings and visit questions." },
-  { icon: "chat", title: "Online enquiries", text: "Send questions or appointment requests from this website at any time." },
-  { icon: "shield", title: "Hygienic environment", text: "Clean, well-maintained spaces with regular upkeep." },
-  { icon: "pin", title: "Easy directions", text: "Google Maps directions to help you find us without confusion." },
-  { icon: "users", title: "Family-friendly waiting area", text: "A calm place to wait, including for children and elders." },
+  {
+    icon: "microscope",
+    title: "Life Care Diagnostic Lab",
+    text: "In-house pathology testing support with modern analyzers for quick, dependable routine blood, urine, and biochemical tests.",
+    image: "/images/facility-lab.jpg",
+    tag: "Pathology Lab",
+    imgClass: "lab-img",
+  },
+  {
+    icon: "bed",
+    title: "Day-care & observation beds",
+    text: "Clean, comfortable recovery beds equipped with IV drip stands and monitoring for daytime patient observation, dressing, and quick recovery.",
+    image: "/images/facility-beds.jpg",
+    tag: "Observation Ward",
+    imgClass: "beds-img",
+  },
+  {
+    icon: "users",
+    title: "Patient waiting area & reception",
+    text: "A calm, clean, and comfortable waiting lounge with front-desk assistance, CCTV monitoring, and organized patient queuing.",
+    image: "/images/facility-waiting-area.jpg",
+    tag: "Waiting Lounge",
+    imgClass: "waiting-img",
+  },
+  {
+    icon: "building",
+    title: "Doctor consultation rooms",
+    text: "Private, well-equipped rooms for detailed physical consultations, patient examinations, and personalized medical care.",
+  },
+  {
+    icon: "pill",
+    title: "Pharmacy & first-aid care",
+    text: "Essential medical supplies, wound dressing, vitals monitoring, and prompt prescription guidance.",
+  },
+  {
+    icon: "pin",
+    title: "Convenient location",
+    text: "Centrally situated in Govindpura, Jhotwara, Jaipur with easy road access, landmark visibility, and Google Maps guidance.",
+  },
 ];
 
 export const patientCare = [
-  { title: "Clear guidance at every step", text: "We explain what to expect before, during and after your visit." },
-  { title: "Respectful, private consultations", text: "Your concerns are discussed privately and without rush." },
-  { title: "Help with bookings and follow-ups", text: "Our team helps you plan visits and reminders that suit your schedule." },
-  { title: "Care for the whole family", text: "From children to elders, everyone is welcome and supported." },
+  { title: "Personalized clinical consultations", text: "Dedicated time with experienced physicians for accurate diagnosis and customized prescriptions." },
+  { title: "Diagnostic integration", text: "Seamless pathology test coordination so test results swiftly inform your treatment." },
+  { title: "Management of chronic conditions", text: "Ongoing medical monitoring for hypertension, diabetes, thyroid, and seasonal ailments." },
+  { title: "Care for the whole family", text: "Comprehensive primary healthcare supporting infants, children, adults, and elderly patients." },
 ];
 
 export const faqs = [

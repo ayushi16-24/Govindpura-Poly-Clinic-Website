@@ -1,11 +1,15 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useSite } from "../context/SiteContext.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import Glyph from "../components/Icons.jsx";
+import FacilityCard from "../components/FacilityCard.jsx";
+import ImageLightbox from "../components/ImageLightbox.jsx";
 import { approachPoints, commitments, mission, vision, facilities, patientCare } from "../config/clinicInfo.js";
 
 export default function About() {
   const { content } = useSite();
+  const [previewFacility, setPreviewFacility] = useState(null);
   return (
     <>
       <PageHeader title={`About ${content.clinicName}`} subtitle={content.tagline || content.address} />
@@ -15,11 +19,11 @@ export default function About() {
         <div className="container">
           <div className="row g-5 align-items-center">
             <div className="col-lg-7 reveal">
-              <span className="eyebrow">Hospital introduction</span>
+              <span className="eyebrow">Clinic introduction</span>
               <h2 className="section-title">Who we are</h2>
               <p className="prose">
                 {content.aboutText ||
-                  `${content.clinicName} is located in ${content.address}. We provide everyday healthcare, planned visits and follow-up care for patients of all ages, with a focus on clear communication and respectful service.`}
+                  `${content.clinicName} is located in ${content.address}. We provide trusted allopathic healthcare, physician consultations, laboratory diagnostics, and follow-up care for patients of all ages, with a focus on evidence-based medicine and respectful service.`}
               </p>
             </div>
             <div className="col-lg-5 reveal">
@@ -42,7 +46,7 @@ export default function About() {
             <div className="col-md-6 reveal">
               <div className="mv-card">
                 <div className="mv-card-img-wrap">
-                  <img src="/images/mission.jpg" alt="Doctor preparing medicine at Govindpura Poly Clinic - Our Mission" className="mv-card-img" />
+                  <img src="/images/mission.jpg" alt="Doctor consultation at Govindpura Poly Clinic - Our Mission" className="mv-card-img" />
                 </div>
                 <div className="d-flex align-items-center gap-2 mb-2">
                   <span className="glyph-box"><Glyph name="target" /></span>
@@ -118,11 +122,10 @@ export default function About() {
           <div className="row g-4 mb-5">
             {facilities.map((f) => (
               <div className="col-md-6 col-lg-4 reveal" key={f.title}>
-                <div className="facility-card">
-                  <span className="glyph-box"><Glyph name={f.icon} /></span>
-                  <h3>{f.title}</h3>
-                  <p>{f.text}</p>
-                </div>
+                <FacilityCard
+                  facility={f}
+                  onPreview={(item) => setPreviewFacility(item)}
+                />
               </div>
             ))}
           </div>
@@ -153,6 +156,11 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <ImageLightbox
+        image={previewFacility}
+        onClose={() => setPreviewFacility(null)}
+      />
     </>
   );
 }

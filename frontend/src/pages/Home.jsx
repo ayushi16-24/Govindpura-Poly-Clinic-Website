@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { useSite } from "../context/SiteContext.jsx";
@@ -13,6 +14,8 @@ import Stars from "../components/Stars.jsx";
 import EmptyState from "../components/EmptyState.jsx";
 import AppointmentForm from "../components/AppointmentForm.jsx";
 import MapEmbed from "../components/MapEmbed.jsx";
+import FacilityCard from "../components/FacilityCard.jsx";
+import ImageLightbox from "../components/ImageLightbox.jsx";
 
 import Glyph, {
   ClockIcon,
@@ -32,10 +35,11 @@ import {
 } from "../config/clinicInfo.js";
 
 const DEFAULT_ABOUT =
-  "Welcome to our clinic in Jhotwara, Jaipur. Our team is here to help you and your family with everyday healthcare, planned visits and follow-up care, in a warm and respectful environment.";
+  "Welcome to Govindpura Poly Clinic in Jhotwara, Jaipur. We provide dependable allopathic healthcare, general physician consultations, in-house laboratory diagnostics, and dedicated family medical care in a clean, modern, and compassionate clinic environment.";
 
 export default function Home() {
   const { content } = useSite();
+  const [previewFacility, setPreviewFacility] = useState(null);
 
   const { data: services } = useFetch(getServices);
   const { data: reviews } = useFetch(getReviews);
@@ -126,7 +130,7 @@ export default function Home() {
               <div className="hero-clinic-photo-frame">
                 <img
                   src="/images/clinic-hero.jpeg"
-                  alt="Govindpura Poly Clinic Hospital Building"
+                  alt="Govindpura Poly Clinic Building"
                   className="hero-clinic-photo-img"
                 />
                 <div className="hero-photo-gradient-mask" aria-hidden="true" />
@@ -184,7 +188,7 @@ export default function Home() {
                 <div className="mv-card-img-wrap">
                   <img
                     src="/images/mission.jpg"
-                    alt="Doctor preparing medicine at Govindpura Poly Clinic - Our Mission"
+                    alt="Doctor consultation at Govindpura Poly Clinic - Our Mission"
                     className="mv-card-img"
                   />
                 </div>
@@ -293,19 +297,10 @@ export default function Home() {
                 className="col-md-6 col-lg-4 reveal"
                 key={f.title}
               >
-
-                <div className="facility-card">
-
-                  <span className="glyph-box">
-                    <Glyph name={f.icon} />
-                  </span>
-
-                  <h3>{f.title}</h3>
-
-                  <p>{f.text}</p>
-
-                </div>
-
+                <FacilityCard
+                  facility={f}
+                  onPreview={(item) => setPreviewFacility(item)}
+                />
               </div>
 
             ))}
@@ -711,6 +706,11 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ImageLightbox
+        image={previewFacility}
+        onClose={() => setPreviewFacility(null)}
+      />
 
     </>
   );
