@@ -1,8 +1,24 @@
 import axios from "axios";
 
-// Backend ka base URL .env (VITE_API_URL) se aata hai
+// Backend ka base URL: agar remote production hai to /api, warna .env ya /api
+const getBaseURL = () => {
+  const envUrl = import.meta.env.VITE_API_URL;
+  if (envUrl) {
+    if (
+      typeof window !== "undefined" &&
+      window.location.hostname !== "localhost" &&
+      window.location.hostname !== "127.0.0.1" &&
+      envUrl.includes("localhost")
+    ) {
+      return "/api";
+    }
+    return envUrl;
+  }
+  return "/api";
+};
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "/api",
+  baseURL: getBaseURL(),
   timeout: 15000,
 });
 

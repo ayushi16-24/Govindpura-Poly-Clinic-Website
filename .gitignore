@@ -7,7 +7,7 @@ node_modules/
 .env.*.local
 
 # build output
-dist/
+# Track frontend/dist so Render serves the latest built production bundle directly
 build/
 
 # logs / OS files
