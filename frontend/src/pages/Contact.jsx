@@ -30,7 +30,8 @@ export default function Contact() {
     }
   };
 
-  const whatsapp = content.whatsapp ? content.whatsapp.replace(/\D/g, "") : "";
+  const rawWa = (content.whatsapp || content.phone || "9680688509").replace(/\D/g, "");
+  const whatsapp = rawWa.length === 10 ? `91${rawWa}` : rawWa;
 
   return (
     <>
@@ -67,8 +68,8 @@ export default function Contact() {
               <div className="hero-card mb-4">
                 <h2>{content.clinicName}</h2>
                 <div className="info-row"><PinIcon /><div><span className="label">Address</span><span className="value">{content.address}</span></div></div>
-                {content.phone && <div className="info-row"><PhoneIcon /><div><span className="label">Phone</span><a className="value" href={`tel:${content.phone}`}>{content.phone}</a></div></div>}
-                {whatsapp && <div className="info-row"><PhoneIcon /><div><span className="label">WhatsApp</span><a className="value" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">Chat on WhatsApp</a></div></div>}
+                <div className="info-row"><PhoneIcon /><div><span className="label">Phone</span><a className="value" href={`tel:${content.phone || "+919680688509"}`}>{content.phone || "+91 96806 88509"}</a></div></div>
+                <div className="info-row"><PhoneIcon /><div><span className="label">WhatsApp</span><a className="value" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">Chat on WhatsApp (+91 96806 88509)</a></div></div>
                 {content.email && <div className="info-row"><MailIcon /><div><span className="label">Email</span><a className="value" href={`mailto:${content.email}`}>{content.email}</a></div></div>}
                 {content.timings && <div className="info-row"><ClockIcon /><div><span className="label">Timings</span><span className="value">{content.timings}</span></div></div>}
               </div>

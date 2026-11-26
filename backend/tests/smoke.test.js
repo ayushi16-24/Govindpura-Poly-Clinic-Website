@@ -123,8 +123,8 @@ test("content get/update", async () => {
   let r = await call("GET", "/content");
   assert.equal(r.status, 200);
   assert.equal(r.json.data.clinicName, "Govindpura Poly Clinic");
-  r = await call("PUT", "/admin/content", { phone: "9876543210", key: "hacked", _id: "x" }, token);
-  assert.equal(r.json.data.phone, "9876543210");
+  r = await call("PUT", "/admin/content", { phone: "9680688509", key: "hacked", _id: "x" }, token);
+  assert.equal(r.json.data.phone, "9680688509");
   assert.equal(r.json.data.key, "main");
   await call("PUT", "/admin/content", { phone: "" }, token);
 });

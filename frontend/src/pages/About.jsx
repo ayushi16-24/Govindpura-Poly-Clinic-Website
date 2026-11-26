@@ -224,12 +224,10 @@ export default function About() {
                   </div>
 
                   <div className="emergency-buttons-row">
-                    {content.phone && (
-                      <a href={`tel:${content.phone}`} className="btn-emergency-main">
-                        <PhoneIcon width={16} height={16} />
-                        Call Emergency Helpline: {content.phone}
-                      </a>
-                    )}
+                    <a href={`tel:${content.phone || "+919680688509"}`} className="btn-emergency-main">
+                      <PhoneIcon width={16} height={16} />
+                      Call Emergency Helpline: {content.phone || "+91 96806 88509"}
+                    </a>
                     <Link to="/contact" className="btn-emergency-sec">
                       Clinic Directions & Location &rarr;
                     </Link>

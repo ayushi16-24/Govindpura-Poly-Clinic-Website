@@ -88,6 +88,6 @@ export const faqs = [
   { q: "Is an online booking confirmed immediately?", a: "No. An online submission is a request. The clinic will call you to confirm the time." },
   { q: "Can I choose a specific doctor?", a: "Yes. Pick a doctor in the form, or select 'No preference' and the clinic will suggest the right doctor for your needs." },
   { q: "Can I send a question before visiting?", a: "Yes. Use the enquiry form on the Contact page and our team will reply." },
-  { q: "What should I do in an emergency?", a: "24/7 emergency care is available at Govindpura Poly Clinic. Please call our clinic helpline immediately or visit our emergency facility directly for prompt medical intervention without waiting." },
+  { q: "What should I do in an emergency?", a: "24/7 emergency care is available at Govindpura Poly Clinic. Please call our clinic helpline immediately at +91 96806 88509 or visit our emergency facility directly for prompt medical intervention without waiting." },
   { q: "How do I reach the clinic?", a: "Use the Google Maps link in the Contact section for directions and the latest route." },
 ];

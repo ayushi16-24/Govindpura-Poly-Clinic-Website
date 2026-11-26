@@ -402,12 +402,10 @@ export default function Home() {
                   </div>
 
                   <div className="emergency-buttons-row">
-                    {content.phone && (
-                      <a href={`tel:${content.phone}`} className="btn-emergency-main">
-                        <PhoneIcon width={16} height={16} />
-                        Call Emergency Helpline: {content.phone}
-                      </a>
-                    )}
+                    <a href={`tel:${content.phone || "+919680688509"}`} className="btn-emergency-main">
+                      <PhoneIcon width={16} height={16} />
+                      Call Emergency Helpline: {content.phone || "+91 96806 88509"}
+                    </a>
                     <Link to="/contact" className="btn-emergency-sec">
                       Clinic Directions & Location &rarr;
                     </Link>
@@ -507,26 +505,18 @@ export default function Home() {
 
                   </div>
 
-                  {content.phone && (
-
-                    <div className="info-row">
-
-                      <PhoneIcon />
-
-                      <div>
-                        <span className="label">Phone</span>
-
-                        <a
-                          className="value"
-                          href={`tel:${content.phone}`}
-                        >
-                          {content.phone}
-                        </a>
-                      </div>
-
+                  <div className="info-row">
+                    <PhoneIcon />
+                    <div>
+                      <span className="label">Phone</span>
+                      <a
+                        className="value"
+                        href={`tel:${content.phone || "+919680688509"}`}
+                      >
+                        {content.phone || "+91 96806 88509"}
+                      </a>
                     </div>
-
-                  )}
+                  </div>
 
                 </div>
               </div>
@@ -753,19 +743,17 @@ export default function Home() {
                     </div>
                   </div>
 
-                  {content.phone && (
-                    <div className="contact-info-item">
-                      <span className="contact-icon-badge">
-                        <PhoneIcon />
-                      </span>
-                      <div>
-                        <span className="contact-info-label">Phone</span>
-                        <a className="contact-info-val" href={`tel:${content.phone}`}>
-                          {content.phone}
-                        </a>
-                      </div>
+                  <div className="contact-info-item">
+                    <span className="contact-icon-badge">
+                      <PhoneIcon />
+                    </span>
+                    <div>
+                      <span className="contact-info-label">Phone</span>
+                      <a className="contact-info-val" href={`tel:${content.phone || "+919680688509"}`}>
+                        {content.phone || "+91 96806 88509"}
+                      </a>
                     </div>
-                  )}
+                  </div>
 
                   {content.email && (
                     <div className="contact-info-item">

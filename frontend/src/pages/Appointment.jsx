@@ -34,7 +34,7 @@ export default function Appointment() {
                 <h3 className="h5 mb-2">Good to know</h3>
                 <p className="mb-3">This is a request, not a confirmed booking. The clinic will contact you to confirm.</p>
                 {content.timings && <div className="info-row"><ClockIcon /><div><span className="label">Timings</span><span className="value pre-line">{content.timings}</span></div></div>}
-                {content.phone && <div className="info-row"><PhoneIcon /><div><span className="label">For urgent needs call</span><a className="value" href={`tel:${content.phone}`}>{content.phone}</a></div></div>}
+                <div className="info-row"><PhoneIcon /><div><span className="label">For urgent needs call</span><a className="value" href={`tel:${content.phone || "+919680688509"}`}>{content.phone || "+91 96806 88509"}</a></div></div>
               </div>
             </div>
           </div>

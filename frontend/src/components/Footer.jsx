@@ -35,7 +35,7 @@ export default function Footer() {
           <div className="col-lg-3 col-md-6">
             <h4>Contact</h4>
             <ul>
-              {content.phone && <li><a href={`tel:${content.phone}`}>{content.phone}</a></li>}
+              <li><a href={`tel:${content.phone || "+919680688509"}`}>{content.phone || "+91 96806 88509"}</a></li>
               {content.email && <li><a href={`mailto:${content.email}`}>{content.email}</a></li>}
               {content.timings && <li className="pre-line">{content.timings}</li>}
               <li><Link to="/contact">Directions</Link></li>

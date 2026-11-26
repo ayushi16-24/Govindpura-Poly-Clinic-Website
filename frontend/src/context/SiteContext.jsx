@@ -10,17 +10,32 @@ export function SiteProvider({ children }) {
 
   useEffect(() => {
     getContent()
-      .then(setContent)
+      .then((data) => {
+        if (data) {
+          if (!data.phone || data.phone.includes("98765")) data.phone = "+91 96806 88509";
+          if (!data.whatsapp || data.whatsapp.includes("98765")) data.whatsapp = "9680688509";
+        }
+        setContent(data);
+      })
       .catch(() => setContent(null))
       .finally(() => setLoaded(true));
   }, []);
 
   // API na chale tab bhi basic fallback dikhe
-  const safe = content || {
+  const safe = {
     clinicName: "Govindpura Poly Clinic",
     tagline: "Modern Allopathic Healthcare & Diagnostic Services",
     address: "Jhotwara, Jaipur",
+    phone: "+91 96806 88509",
+    whatsapp: "9680688509",
+    ...(content || {}),
   };
+  if (!safe.phone || safe.phone.includes("98765")) {
+    safe.phone = "+91 96806 88509";
+  }
+  if (!safe.whatsapp || safe.whatsapp.includes("98765")) {
+    safe.whatsapp = "9680688509";
+  }
   return <SiteContext.Provider value={{ content: safe, loaded, setContent }}>{children}</SiteContext.Provider>;
 }
 
